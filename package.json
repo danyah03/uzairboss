@@ -1,0 +1,33 @@
+{
+  "name": "central-perk-dapp",
+  "version": "1.0.0",
+  "description": "Friends-themed coffee shop decentralized application",
+  "main": "index.js",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate",
+    "migrate:sepolia": "truffle migrate --network sepolia",
+    "migrate:mumbai": "truffle migrate --network mumbai",
+    "test": "truffle test",
+    "dev": "truffle develop"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "truffle",
+    "dapp",
+    "nft",
+    "erc20"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "@truffle/hdwallet-provider": "^3.0.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "truffle": "^5.11.5"
+  }
+}
+

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Perk - Friends Coffee Shop dApp</title>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Ethers.js for blockchain interaction -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with Wallet Connection -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">
+                <span class="logo-central">CENTRAL</span>
+                <span class="logo-perk">PERK</span>
+            </h1>
+            <div class="wallet-section">
+                <button id="connectWallet" class="btn-connect">Connect Wallet</button>
+                <div id="walletInfo" class="wallet-info hidden">
+                    <span id="walletAddress"></span>
+                    <span id="tokenBalance" class="balance">Balance: 0 CPT</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Coffee Shop Scene -->
+    <main class="coffee-shop-scene">
+        <!-- Background: Brick Wall -->
+        <div class="brick-wall"></div>
+        
+        <!-- CENTRAL PERK Window Sign (NFT Minting Portal) -->
+        <div class="central-perk-sign" id="nftPortal">
+            <div class="sign-wrapper">
+                <div class="sign-cup sign-cup-left">
+                    <div class="cup-steam-line"></div>
+                    <div class="cup-steam-line"></div>
+                    <div class="cup-steam-line"></div>
+                </div>
+                <div class="sign-text">
+                    <div class="sign-central">CENTRAL</div>
+                    <div class="sign-perk">PERK</div>
+                </div>
+                <div class="sign-cup sign-cup-right">
+                    <div class="cup-steam-line"></div>
+                    <div class="cup-steam-line"></div>
+                    <div class="cup-steam-line"></div>
+                </div>
+            </div>
+            <div class="sign-glow"></div>
+        </div>
+
+        <!-- Chalkboard Menu -->
+        <div class="chalkboard-menu">
+            <div class="chalkboard-content">
+                <h3 class="chalkboard-title">Today's Menu</h3>
+                <div class="menu-items-chalk">
+                    <div class="chalk-item">Espresso - 10 CPT</div>
+                    <div class="chalk-item">Cappuccino - 15 CPT</div>
+                    <div class="chalk-item">Latte - 15 CPT</div>
+                    <div class="chalk-item">Mocha - 18 CPT</div>
+                    <div class="chalk-item">Americano - 12 CPT</div>
+                    <div class="chalk-item">Macchiato - 16 CPT</div>
+                </div>
+                <div class="bakery-section">
+                    <div class="chalk-item">Croissant - 8 CPT</div>
+                    <div class="chalk-item">Muffin - 10 CPT</div>
+                    <div class="chalk-item">Breakfast Plate - 25 CPT</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vintage Posters on Wall -->
+        <div class="vintage-posters">
+            <div class="poster poster-1"></div>
+            <div class="poster poster-2"></div>
+            <div class="poster poster-3"></div>
+        </div>
+
+        <!-- Shelves with Coffee Bags, Tins, Syrups -->
+        <div class="wall-shelves">
+            <div class="shelf shelf-1">
+                <div class="shelf-item coffee-bag"></div>
+                <div class="shelf-item coffee-tin"></div>
+                <div class="shelf-item syrup-bottle syrup-1"></div>
+                <div class="shelf-item syrup-bottle syrup-2"></div>
+            </div>
+            <div class="shelf shelf-2">
+                <div class="shelf-item coffee-bag"></div>
+                <div class="shelf-item coffee-tin"></div>
+                <div class="shelf-item syrup-bottle syrup-3"></div>
+            </div>
+        </div>
+
+        <!-- Main Scene Container -->
+        <div class="scene-container">
+            <!-- The Signature Couch Area -->
+            <div class="couch-area">
+                <!-- Main Coffee Table -->
+                <div class="coffee-table">
+                    <div class="table-top"></div>
+                    <div class="table-legs">
+                        <div class="leg leg-1"></div>
+                        <div class="leg leg-2"></div>
+                        <div class="leg leg-3"></div>
+                        <div class="leg leg-4"></div>
+                    </div>
+                    <!-- Table Props -->
+                    <div class="table-props">
+                        <div class="prop-magazines">
+                            <div class="magazine magazine-1"></div>
+                            <div class="magazine magazine-2"></div>
+                            <div class="magazine magazine-3"></div>
+                        </div>
+                        <div class="prop-reserved-sign">RESERVED</div>
+                        <div class="prop-vase">
+                            <div class="vase-body"></div>
+                            <div class="vase-flower"></div>
+                        </div>
+                        <div class="prop-mugs">
+                            <div class="table-mug mug-green"></div>
+                            <div class="table-mug mug-yellow"></div>
+                            <div class="table-mug mug-beige"></div>
+                        </div>
+                        <div class="prop-napkins">
+                            <div class="napkin"></div>
+                            <div class="napkin"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signature Orange-Brown Velvet Couch -->
+                <div class="signature-couch">
+                    <div class="couch-base"></div>
+                    <div class="couch-cushion couch-cushion-left"></div>
+                    <div class="couch-cushion couch-cushion-center"></div>
+                    <div class="couch-cushion couch-cushion-right"></div>
+                    <div class="couch-back"></div>
+                    <div class="couch-tufting">
+                        <div class="tuft tuft-1"></div>
+                        <div class="tuft tuft-2"></div>
+                        <div class="tuft tuft-3"></div>
+                        <div class="tuft tuft-4"></div>
+                        <div class="tuft tuft-5"></div>
+                        <div class="tuft tuft-6"></div>
+                    </div>
+                </div>
+
+                <!-- Characters Around Couch -->
+<div class="characters-group">
+
+    <!-- Character 1: Joey -->
+    <div class="character character-joey" id="charRelaxed">
+        <div class="char-body">
+            <div class="char-head">
+                <div class="hair hair-dark"></div>
+                <div class="face">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="eyebrow eyebrow-left"></div>
+                    <div class="eyebrow eyebrow-right"></div>
+                    <div class="mouth mouth-smile"></div>
+                    <div class="blush blush-left"></div>
+                    <div class="blush blush-right"></div>
+                </div>
+            </div>
+            <div class="char-torso torso-casual"></div>
+            <div class="char-arms">
+                <div class="arm arm-left"></div>
+                <div class="arm arm-right">
+                    <div class="hand">
+                        <div class="pizza-slice"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="char-legs">
+                <div class="leg leg-left"></div>
+                <div class="leg leg-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character 2: Chandler -->
+    <div class="character character-chandler" id="charConversational">
+        <div class="char-body">
+            <div class="char-head">
+                <div class="hair hair-brown"></div>
+                <div class="face">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="eyebrow eyebrow-left eyebrow-raised"></div>
+                    <div class="eyebrow eyebrow-right eyebrow-raised"></div>
+                    <div class="mouth mouth-smirk"></div>
+                </div>
+            </div>
+            <div class="char-torso torso-button-up"></div>
+            <div class="char-arms">
+                <div class="arm arm-left arm-gesture"></div>
+                <div class="arm arm-right arm-crossed"></div>
+            </div>
+            <div class="char-legs">
+                <div class="leg leg-left"></div>
+                <div class="leg leg-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character 3: Ross -->
+    <div class="character character-ross" id="charHunched">
+        <div class="char-body">
+            <div class="char-head">
+                <div class="hair hair-curly"></div>
+                <div class="face">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="eyebrow eyebrow-left eyebrow-serious"></div>
+                    <div class="eyebrow eyebrow-right eyebrow-serious"></div>
+                    <div class="mouth mouth-thinking"></div>
+                </div>
+            </div>
+            <div class="char-torso torso-sweater"></div>
+            <div class="char-arms">
+                <div class="arm arm-left arm-on-knee"></div>
+                <div class="arm arm-right arm-on-knee"></div>
+            </div>
+            <div class="char-legs">
+                <div class="leg leg-left leg-bent"></div>
+                <div class="leg leg-right leg-bent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character 4: Phoebe -->
+    <div class="character character-phoebe" id="charCrossleg">
+        <div class="char-body">
+            <div class="char-head">
+                <div class="hair hair-blonde"></div>
+                <div class="face">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="eyebrow eyebrow-left"></div>
+                    <div class="eyebrow eyebrow-right"></div>
+                    <div class="mouth mouth-happy"></div>
+                </div>
+            </div>
+            <div class="char-torso torso-bohemian"></div>
+            <div class="char-arms">
+                <div class="arm arm-left arm-guitar"></div>
+                <div class="arm arm-right arm-guitar"></div>
+            </div>
+            <div class="guitar">
+                <div class="guitar-body"></div>
+                <div class="guitar-neck"></div>
+                <div class="guitar-strings"></div>
+            </div>
+            <div class="char-legs">
+                <div class="leg leg-left leg-crossed"></div>
+                <div class="leg leg-right leg-crossed"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character 5: Rachel -->
+    <div class="character character-rachel" id="charStanding">
+        <div class="char-body">
+            <div class="char-head">
+                <div class="hair hair-layered"></div>
+                <div class="face">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="eyebrow eyebrow-left eyebrow-styled"></div>
+                    <div class="eyebrow eyebrow-right eyebrow-styled"></div>
+                    <div class="mouth mouth-confident"></div>
+                </div>
+            </div>
+            <div class="char-torso torso-fashionable"></div>
+            <div class="char-arms">
+                <div class="arm arm-left arm-hip"></div>
+                <div class="arm arm-right arm-raised">
+                    <div class="hand">
+                        <div class="coffee-cup-held">
+                            <div class="cup-steam"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="char-legs">
+                <div class="leg leg-left leg-standing"></div>
+                <div class="leg leg-right leg-standing"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+            <!-- Counter & Back-Bar Area -->
+            <div class="counter-area">
+                <!-- Counter Surface -->
+                <div class="counter-surface">
+                    <div class="counter-top"></div>
+                    <div class="counter-front"></div>
+                </div>
+
+                <!-- Espresso Machines -->
+                <div class="brewing-station" id="brewingStation">
+                    <div class="espresso-machine">
+                        <div class="machine-body"></div>
+                        <div class="machine-steam-port">
+                            <div class="steam-puff steam-puff-1"></div>
+                            <div class="steam-puff steam-puff-2"></div>
+                        </div>
+                        <div class="machine-controls">
+                            <div class="control-light control-light-1"></div>
+                            <div class="control-light control-light-2"></div>
+                        </div>
+                    </div>
+                    <div class="coffee-drip-area">
+                        <div class="drip-particles"></div>
+                    </div>
+                </div>
+
+                <!-- Pastry Jars -->
+                <div class="pastry-display">
+                    <div class="pastry-jar jar-croissants" id="jarCroissants">
+                        <div class="jar-glass"></div>
+                        <div class="jar-pastries">
+                            <div class="pastry pastry-1"></div>
+                            <div class="pastry pastry-2"></div>
+                            <div class="pastry pastry-3"></div>
+                        </div>
+                        <div class="jar-sparkles"></div>
+                    </div>
+                    <div class="pastry-jar jar-muffins" id="jarMuffins">
+                        <div class="jar-glass"></div>
+                        <div class="jar-pastries">
+                            <div class="pastry muffin-1"></div>
+                            <div class="pastry muffin-2"></div>
+                            <div class="pastry muffin-3"></div>
+                        </div>
+                        <div class="jar-sparkles"></div>
+                    </div>
+                </div>
+
+                <!-- Mug Stacks -->
+                <div class="mug-stacks">
+                    <div class="mug-stack stack-green">
+                        <div class="mug mug-1"></div>
+                        <div class="mug mug-2"></div>
+                        <div class="mug mug-3"></div>
+                    </div>
+                    <div class="mug-stack stack-cream">
+                        <div class="mug mug-1"></div>
+                        <div class="mug mug-2"></div>
+                    </div>
+                    <div class="mug-stack stack-yellow">
+                        <div class="mug mug-1"></div>
+                        <div class="mug mug-2"></div>
+                        <div class="mug mug-3"></div>
+                    </div>
+                </div>
+
+                <!-- Syrup Bottles -->
+                <div class="syrup-bottles-counter">
+                    <div class="syrup-bottle-counter bottle-red"></div>
+                    <div class="syrup-bottle-counter bottle-caramel"></div>
+                </div>
+
+                <!-- Cash Register -->
+                <div class="cash-register" id="cashRegister">
+                    <div class="register-body"></div>
+                    <div class="register-display">$0.00</div>
+                    <div class="register-drawer"></div>
+                    <div class="register-ding"></div>
+                </div>
+
+                <!-- Serving Area -->
+                <div class="serving-area" id="servingArea">
+                    <div class="serving-hand"></div>
+                    <div class="serving-cup"></div>
+                </div>
+            </div>
+
+            <!-- Background Seating Area -->
+            <div class="background-seating">
+                <div class="side-table">
+                    <div class="side-table-top"></div>
+                    <div class="side-chair side-chair-1"></div>
+                    <div class="side-chair side-chair-2"></div>
+                </div>
+                <div class="round-table">
+                    <div class="round-table-top"></div>
+                    <div class="round-chairs">
+                        <div class="round-chair"></div>
+                        <div class="round-chair"></div>
+                        <div class="round-chair"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leopard Pattern Chairs -->
+            <div class="leopard-chairs">
+                <div class="leopard-chair leopard-chair-1"></div>
+                <div class="leopard-chair leopard-chair-2"></div>
+            </div>
+
+            <!-- Singing Corner (Side Hustle Area) -->
+            <div class="singing-corner" id="singingCorner">
+                <div class="corner-spotlight">
+                    <div class="spotlight-beam"></div>
+                </div>
+                <div class="microphone-stand">
+                    <div class="mic-base"></div>
+                    <div class="mic-pole"></div>
+                    <div class="mic-head"></div>
+                    <div class="mic-glow"></div>
+                </div>
+                <div class="tip-jar" id="tipJar">
+                    <div class="jar-glass-tip"></div>
+                    <div class="jar-tokens">
+                        <div class="token-coin"></div>
+                        <div class="token-coin"></div>
+                        <div class="token-coin"></div>
+                    </div>
+                </div>
+                <div class="note-particles">
+                    <div class="music-note note-1">♪</div>
+                    <div class="music-note note-2">♫</div>
+                    <div class="music-note note-3">♪</div>
+                    <div class="music-note note-4">♫</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lighting Elements -->
+        <div class="scene-lighting">
+            <div class="hanging-lamp lamp-1">
+                <div class="lamp-shade"></div>
+                <div class="lamp-light"></div>
+                <div class="lamp-glow"></div>
+            </div>
+            <div class="hanging-lamp lamp-2">
+                <div class="lamp-shade"></div>
+                <div class="lamp-light"></div>
+                <div class="lamp-glow"></div>
+            </div>
+            <div class="hanging-lamp lamp-3">
+                <div class="lamp-shade"></div>
+                <div class="lamp-light"></div>
+                <div class="lamp-glow"></div>
+            </div>
+        </div>
+
+        <!-- Coffee Steam Particles -->
+        <div class="steam-particles">
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+        </div>
+    </main>
+
+    <!-- Menu Panel -->
+    <aside class="menu-panel" id="menuPanel">
+        <div class="menu-header">
+            <h2>☕ Central Perk Menu</h2>
+            <button class="btn-close" id="closeMenu">×</button>
+        </div>
+        
+        <div class="menu-content">
+            <div class="menu-section">
+                <h3>☕ Coffee Selection</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-coffee="Espresso" data-price="10">
+                        <span class="item-name">Espresso</span>
+                        <span class="item-price">10 CPT</span>
+                        <button class="btn-buy" data-coffee="Espresso">Brew</button>
+                    </div>
+                    <div class="menu-item" data-coffee="Cappuccino" data-price="15">
+                        <span class="item-name">Cappuccino</span>
+                        <span class="item-price">15 CPT</span>
+                        <button class="btn-buy" data-coffee="Cappuccino">Brew</button>
+                    </div>
+                    <div class="menu-item" data-coffee="Latte" data-price="15">
+                        <span class="item-name">Latte</span>
+                        <span class="item-price">15 CPT</span>
+                        <button class="btn-buy" data-coffee="Latte">Brew</button>
+                    </div>
+                    <div class="menu-item" data-coffee="Mocha" data-price="18">
+                        <span class="item-name">Mocha</span>
+                        <span class="item-price">18 CPT</span>
+                        <button class="btn-buy" data-coffee="Mocha">Brew</button>
+                    </div>
+                    <div class="menu-item" data-coffee="Americano" data-price="12">
+                        <span class="item-name">Americano</span>
+                        <span class="item-price">12 CPT</span>
+                        <button class="btn-buy" data-coffee="Americano">Brew</button>
+                    </div>
+                    <div class="menu-item" data-coffee="Macchiato" data-price="16">
+                        <span class="item-name">Macchiato</span>
+                        <span class="item-price">16 CPT</span>
+                        <button class="btn-buy" data-coffee="Macchiato">Brew</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🥐 Bakery Items</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-item="Croissant" data-price="8">
+                        <span class="item-name">Croissant</span>
+                        <span class="item-price">8 CPT</span>
+                        <button class="btn-buy" data-item="Croissant">Buy</button>
+                    </div>
+                    <div class="menu-item" data-item="Muffin" data-price="10">
+                        <span class="item-name">Muffin</span>
+                        <span class="item-price">10 CPT</span>
+                        <button class="btn-buy" data-item="Muffin">Buy</button>
+                    </div>
+                    <div class="menu-item" data-item="Breakfast" data-price="25">
+                        <span class="item-name">Breakfast Plate</span>
+                        <span class="item-price">25 CPT</span>
+                        <button class="btn-buy" data-item="Breakfast">Buy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3>🎤 Singing Corner</h3>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="item-name">Request Performance</span>
+                        <button class="btn-buy" id="requestPerformance">Perform</button>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Tip Jar</span>
+                        <input type="number" class="token-amount" placeholder="Amount" min="1" id="tipAmount">
+                        <button class="btn-buy" id="tipJarBtn">Tip</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3>My Coffee NFTs</h3>
+                <div id="nftList" class="nft-list">
+                    <p class="no-nfts">No coffee NFTs yet. Buy a coffee to get started!</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Floating Action Buttons -->
+    <button class="fab fab-menu" id="openMenu" title="Open Menu">☕</button>
+    <button class="fab fab-nft" id="openNFTPortal" title="Mint NFT">✨</button>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Processing transaction...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
